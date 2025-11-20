@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisador de Comida com IA</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Analisador de Comida com IA 📸🥗</h1>
+        <p>Envie a foto de um prato e deixe o Gemini analisar!</p>
+
+        <form action="/" method="post" enctype="multipart/form-data">
+            <input type="file" name="image_file" accept="image/*" required>
+            <button type="submit">Analisar Imagem</button>
+        </form>
+
+        {% if error %}
+            <div class="card error">
+                <h2>Erro</h2>
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if analysis %}
+            <div class="card result">
+                <h2>Análise Nutricional</h2>
+                <h3>{{ analysis.dish_name }}</h3>
+                <p><strong>É saudável?</strong> {{ "Sim ✅" if analysis.is_healthy else "Não ❌" }}</p>
+                <p><strong>Calorias Estimadas:</strong> {{ analysis.calories }} kcal</p>
+                <p><strong>Justificativa:</strong> {{ analysis.reason }}</p>
+                
+                <h4>Ingredientes Prováveis:</h4>
+                <ul>
+                    {% for ingredient in analysis.ingredients %}
+                        <li>{{ ingredient }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

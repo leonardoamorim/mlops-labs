@@ -1,0 +1,4 @@
+mlflow
+transformers[torch]
+scikit-learn
+datasets

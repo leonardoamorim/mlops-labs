@@ -1,0 +1,10 @@
+[project]
+name = "minimlops"
+version = "0.1.0"
+description = "Repositório de laboratórios para o grupo de estudos MLOps Brasil."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ffmpeg>=1.4",
+    "jupyterlab>=4.4.3",
+]

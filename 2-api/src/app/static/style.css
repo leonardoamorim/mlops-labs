@@ -1,0 +1,83 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #282c34; /* Dark background for contrast */
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    overflow: hidden; /* Prevents scrollbars if animation goes out of bounds */
+}
+
+.container {
+    text-align: center;
+    z-index: 1; /* Ensures text is above the background animation if layers overlap */
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: #61dafb; /* A bright, techy color */
+}
+
+.animation-container {
+    position: relative; /* Establishes a positioning context for the circles */
+    width: 200px;
+    height: 200px;
+    margin: 0 auto; /* Centers the animation container */
+}
+
+.circle {
+    width: 50px;
+    height: 50px;
+    background-color: rgba(97, 218, 251, 0.6); /* Semi-transparent base color */
+    border-radius: 50%; /* Makes the div a circle */
+    position: absolute; /* Allows precise positioning within animation-container */
+    top: 50%;
+    left: 50%;
+    margin: -25px; /* Half of width/height to center the circle's origin */
+    animation: swirl 4s infinite ease-in-out; /* Applies the swirl animation */
+}
+
+/* Stagger animation delays and vary colors for a more dynamic effect */
+.circle:nth-child(1) {
+    animation-delay: 0s;
+    background-color: rgba(255, 105, 180, 0.6); /* Pink */
+}
+.circle:nth-child(2) {
+    animation-delay: -0.8s; /* Negative delay starts partway through animation cycle */
+    background-color: rgba(255, 215, 0, 0.6); /* Gold */
+}
+.circle:nth-child(3) {
+    animation-delay: -1.6s;
+    background-color: rgba(50, 205, 50, 0.6); /* LimeGreen */
+}
+.circle:nth-child(4) {
+    animation-delay: -2.4s;
+    background-color: rgba(138, 43, 226, 0.6); /* BlueViolet */
+}
+.circle:nth-child(5) {
+    animation-delay: -3.2s;
+    background-color: rgba(255, 165, 0, 0.6); /* Orange */
+}
+
+/* Keyframes for the swirling animation */
+@keyframes swirl {
+    0%, 100% { /* Start and end states */
+        transform: translate(0, 0) scale(0.5);
+        opacity: 0.5;
+    }
+    25% { /* Intermediate state 1 */
+        transform: translate(80px, -30px) scale(1);
+        opacity: 1;
+    }
+    50% { /* Intermediate state 2 */
+        transform: translate(0px, 60px) scale(0.7);
+        opacity: 0.8;
+    }
+    75% { /* Intermediate state 3 */
+        transform: translate(-80px, -30px) scale(1);
+        opacity: 1;
+    }
+}

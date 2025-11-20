@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  agent-api:
+    container_name: agent_api_dev
+    build:
+      context: ..
+      dockerfile: Dockerfile
+      target: dev
+    ports:
+      - "8000:8000"
+    volumes:
+      # Monta o código da aplicação para live-reloading
+      - ../app:/app/app
+    env_file:
+      # Carrega as variáveis de ambiente (como a chave de API)
+      - .env.dev

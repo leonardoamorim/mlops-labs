@@ -1,0 +1,44 @@
+# Docker Compose para Desenvolvimento Local
+#
+# Este arquivo define a configuração para executar nossa aplicação FastAPI em um ambiente
+# de desenvolvimento local. Ele automatiza o comando 'docker run' com todas as
+# configurações necessárias para uma experiência de desenvolvimento tranquila, incluindo live-reloading.
+
+version: '3.8' # Especifica a versão do formato do arquivo Docker Compose.
+
+services:
+  # 'api' é o nome do nosso serviço. Isso pode ser usado para comunicação entre contêineres.
+  api:
+    container_name: fastapi_lab_dev # Um nome específico e amigável para nosso contêiner.
+
+    # A seção 'build' diz ao Docker Compose como construir a imagem da nossa aplicação.
+    build:
+      # 'context' especifica o contexto de build: o caminho para o diretório que contém
+      # o Dockerfile e o código-fonte. '../' significa o diretório pai deste arquivo.
+      context: ../
+      # 'dockerfile' aponta explicitamente para o nosso Dockerfile.
+      dockerfile: Dockerfile
+      # 'target' é crucial para builds multi-stage. Nós o instruímos a construir o estágio
+      # 'dev', que inclui ferramentas de desenvolvimento como o servidor de auto-reload.
+      target: dev
+
+    # 'ports' mapeia portas entre a máquina host и o contêiner.
+    # Formato: "HOST_PORT:CONTAINER_PORT"
+    # Isso mapeia a porta 8000 na nossa máquina local para a porta 8000 dentro do contêiner,
+    # tornando o servidor web acessível em http://localhost:8000.
+    ports:
+      - "8000:8000"
+
+    # 'volumes' cria um link entre um diretório no host e um diretório no contêiner.
+    # Esta é a mágica por trás do live-reloading.
+    # Formato: "HOST_PATH:CONTAINER_PATH"
+    # Mapeamos nosso diretório local de código-fonte './app' para '/app/app' dentro do contêiner.
+    # Quando alteramos um arquivo em nosso host, ele é instantaneamente atualizado no contêiner,
+    # e o servidor de desenvolvimento uvicorn detecta a alteração e recarrega.
+    volumes:
+      - ../app:/app/app
+
+    # 'env_file' especifica um arquivo do qual carregar variáveis de ambiente.
+    # Isso mantém nossa configuração limpa e separada do arquivo compose principal.
+    env_file:
+      - .env.dev

@@ -1,0 +1,5 @@
+process:
+  age_threshold: 30
+
+train:
+  test_split: 0.3

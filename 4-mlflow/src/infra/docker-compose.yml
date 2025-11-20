@@ -1,0 +1,33 @@
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.12.1
+    container_name: mlflow_server
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlruns
+    command: mlflow server --host 0.0.0.0 --port 5000 --app-name basic-auth --default-artifact-root /mlruns
+    networks:
+      - mlflow-net
+
+  # This service is for running one-off tasks like training or prediction.
+  # It will not be started with `docker-compose up`, but with `docker-compose run`.
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    depends_on:
+      - mlflow
+    networks:
+      - mlflow-net
+    # We mount the src directory to have our code available in the container
+    # and to get output files (e.g., results, logs) on our host machine.
+    volumes:
+      - ../:/app
+
+networks:
+  mlflow-net:
+    driver: bridge
+
+volumes:
+  mlflow_data:
